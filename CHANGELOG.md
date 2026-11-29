@@ -1,6 +1,12 @@
 # Changelog
 
+## 1.11.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
 ## 1.10.0 — work-in-progress checkpoint
+### Fixed
+- Test expectations now dynamically read version from VERSION file via get_version()
 
 Partial code published for continued development. Known issues: STATUS.md.
 
