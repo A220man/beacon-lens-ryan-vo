@@ -18,11 +18,12 @@ def get_version() -> str:
     current_dir = Path(__file__).resolve().parent
 
     # Check multiple possible locations
+    # Priority order: development > system install / AppImage > fallback
     possible_paths = [
-        current_dir / ".." / ".." / ".." / "VERSION",  # development
-        current_dir / ".." / ".." / "VERSION",  # alternative structure
-        Path("/usr/share/beacon-lens/VERSION"),  # system install
-        Path("/opt/beacon-lens/VERSION"),  # alternative system install
+        current_dir / ".." / ".." / ".." / "VERSION",  # development (from backend/app/core/)
+        current_dir / ".." / ".." / "app" / "VERSION",  # alternative: VERSION inside app package
+        Path("/usr/share/beacon-lens/VERSION"),  # system install + AppImage (usr/share)
+        Path("/opt/beacon-lens/VERSION"),  # alternative system install + AppImage (opt)
     ]
 
     for path in possible_paths:
