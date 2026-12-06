@@ -42,3 +42,27 @@ def test_get_version_integration_with_health_endpoint():
     data = response.json()
     assert data["version"] == get_version()
     assert data["status"] == "ok"
+
+
+def test_get_version_appimage_path():
+    """get_version() should resolve VERSION from AppImage deployment paths.
+    
+    In AppImage deployment, the VERSION file is bundled at system-level paths
+    (/usr/share/beacon-lens/VERSION or /opt/beacon-lens/VERSION). This test
+    verifies the resolution logic covers these paths.
+    """
+    # Test that the function attempts AppImage paths (they may not exist in
+    # development environment, but the code path should be valid)
+    from app.core.version import get_version
+    
+    # Verify the possible paths list includes AppImage locations
+    import app.core.version as vmod
+    source = __import__("inspect").getsource(vmod.get_version)
+    assert "/usr/share/beacon-lens/VERSION" in source
+    assert "/opt/beacon-lens/VERSION" in source
+    
+    # In CI/AppImage environments, these paths would exist and return the version
+    # For now, verify the function doesn't crash when paths don't exist
+    version = get_version()
+    assert isinstance(version, str)
+    assert len(version) > 0
