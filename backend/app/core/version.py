@@ -2,16 +2,15 @@
 
 from pathlib import Path
 
-# Cache the version to avoid repeated filesystem access
-_version: str | None = None
-
 
 def get_version() -> str:
-    """Get application version from VERSION file."""
-    global _version
-    if _version is not None:
-        return _version
+    """Get application version from VERSION file.
 
+    Looks for VERSION file from multiple possible locations with a
+    priority order: development > system install / AppImage > fallback.
+    Does NOT cache the fallback version so that re-discovery works
+    if a VERSION file is added later (e.g. after AppImage build).
+    """
     # Look for VERSION file from project root
     # In development: project root is 3 levels up from this file
     # In AppImage: VERSION file is bundled at a known location
@@ -29,14 +28,12 @@ def get_version() -> str:
     for path in possible_paths:
         try:
             if path.exists():
-                _version = path.read_text(encoding="utf-8").strip()
-                return _version
+                return path.read_text(encoding="utf-8").strip()
         except OSError:
             continue
 
-    # Fallback
-    _version = "1.0.0"
-    return _version
+    # Fallback — do NOT cache, so re-check on next call
+    return "1.0.0"
 
 
 def get_app_info() -> dict[str, str]:
@@ -49,4 +46,3 @@ def get_app_info() -> dict[str, str]:
         "version": get_version(),
         "environment": settings.app_env,
     }
-

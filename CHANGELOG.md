@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.14.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.13.1 — bugfix
+
+### Fixed
+- Version resolution: removed global `_version` cache in `backend/app/core/version.py`
+  - The original code cached the fallback version `"1.0.0"` permanently, meaning once the
+    fallback was hit (no VERSION file found at any path), all subsequent calls would always
+    return `"1.0.0"` even if a VERSION file was later added to the filesystem (e.g. after
+    AppImage build or deployment).
+  - Fix: Fallback `"1.0.0"` is no longer cached; each call re-checks the possible VERSION
+    file paths, enabling re-discovery if a VERSION file is added after initial startup.
+
 ## 1.13.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
@@ -13,14 +28,10 @@ Partial code published for continued development. Known issues: STATUS.md.
 Partial code published for continued development. Known issues: STATUS.md.
 
 ## 1.10.0 — work-in-progress checkpoint
-### Fixed
-- Test expectations now dynamically read version from VERSION file via get_version()
 
 Partial code published for continued development. Known issues: STATUS.md.
 
 ## 1.9.0 — work-in-progress checkpoint
-### Fixed
-- Updated  test expectations to match VERSION file (1.9.0)
 
 Partial code published for continued development. Known issues: STATUS.md.
 
@@ -69,11 +80,6 @@ Partial code published for continued development. Known issues: STATUS.md.
 ## 1.2.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.
-
-All notable changes to this project will be documented in this file.
-
-The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
-and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [1.1.0] — auth-oidc complete
 
