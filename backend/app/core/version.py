@@ -1,4 +1,18 @@
-"""Application version utilities."""
+"""Application version utilities.
+
+This module provides functions to retrieve the application version
+from various possible locations with a well-defined priority order.
+
+Priority order:
+1. Development: VERSION file 3 levels up from this module (project root)
+2. System install / AppImage: /usr/share/beacon-lens/VERSION or /opt/beacon-lens/VERSION
+3. Fallback: "1.0.0" — intentionally uncached for re-discovery
+"""
+
+#: Fallback version string used when no VERSION file is found.
+#: Intentionally uncached so that re-discovery works if a VERSION file
+#: is added later (e.g. after AppImage build).
+FALLBACK_VERSION = "1.0.0"
 
 from pathlib import Path
 
@@ -10,6 +24,15 @@ def get_version() -> str:
     priority order: development > system install / AppImage > fallback.
     Does NOT cache the fallback version so that re-discovery works
     if a VERSION file is added later (e.g. after AppImage build).
+
+    Returns:
+        Version string from the first found VERSION file, or the
+        fallback version if no VERSION file exists at any known location.
+
+    Note:
+        The fallback version is NOT cached, allowing re-discovery of
+        a VERSION file if one is added to the filesystem after initial
+        import (e.g. during AppImage build process).
     """
     # Look for VERSION file from project root
     # In development: project root is 3 levels up from this file
@@ -33,16 +56,4 @@ def get_version() -> str:
             continue
 
     # Fallback — do NOT cache, so re-check on next call
-    return "1.0.0"
-
-
-def get_app_info() -> dict[str, str]:
-    """Get application info dict for health endpoint."""
-    from app.core.config import get_settings
-
-    settings = get_settings()
-    return {
-        "name": settings.app_name,
-        "version": get_version(),
-        "environment": settings.app_env,
-    }
+    return FALLBACK_VERSION
