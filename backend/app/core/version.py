@@ -14,6 +14,9 @@ Priority order:
 #: is added later (e.g. after AppImage build).
 FALLBACK_VERSION = "1.0.0"
 
+#: Number of directory levels to traverse from `backend/app/core/` to reach the project root
+DEVELOPMENT_PATH_DEPTH = 3
+
 from pathlib import Path
 
 
